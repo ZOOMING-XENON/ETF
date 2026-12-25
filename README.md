@@ -1,6 +1,7 @@
 # ETF Research Terminal
-
 一个本地部署、可扩展的 ETF 策略研究工作台。以 Python、Microsoft Qlib、Tushare、Parquet、Streamlit 和 Plotly 构建。聚焦策略开发、截面与时序研究、历史回测和模拟调仓信号，不依赖第三方回测网页，不提交券商实盘订单。
+![alt text](image.png)
+![alt text](image-1.png)
 
 ## 1. 快速启动（Windows）
 
@@ -132,9 +133,6 @@ python -m pytest -q
 
 测试包括策略前视偏差检查、算子、股票池、数据仓储、调仓时序、IC、Qlib binary provider、Plotly 图表以及真实 Qlib 离线集成测试。CI 以 Python 3.11 在 Windows 与 Ubuntu 分别运行，不依赖 Token 或市场数据。
 
-远程仓库：<https://github.com/ZOOMING-XENON/ETF.git>
-
-采用 `main` 稳定分支与 `feature/<功能>` 开发分支。建议通过 PR 和 CI 后合并，中文 commit message。不要提交 `.env`、本地行情、回测结果或虚拟环境（已加入 .gitignore）。
 
 ## 8. 已知边界
 
