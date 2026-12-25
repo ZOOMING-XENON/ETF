@@ -1,0 +1,52 @@
+.stApp { background: radial-gradient(ellipse 1000px 420px at 25% -210px, #26282a, transparent 95%), #0b0c0f; }
+[data-testid="stHeader"] { background: transparent; }
+.stMainBlockContainer { max-width: 1540px; padding: 1.55rem clamp(1rem, 3.3vw, 3.5rem) 3rem; }
+.etf-masthead { display: flex; align-items: center; justify-content: space-between; min-height: 46px; gap: 1rem; }
+.etf-brand { display: flex; align-items: center; gap: .72rem; font-size: 1.32rem; font-weight: 800; }
+.etf-brand em { font-family: "Playfair Display", Georgia, serif; font-weight: 600; }
+.etf-workspace { color: #a5a6ad; font-size: .82rem; padding-right: 2.65rem; }
+
+[data-testid="stTabs"] > [data-baseweb="tab-list"] { border-bottom: 1px solid #303239; gap: .25rem; padding: .15rem 0; }
+[data-testid="stTabs"] [role="tab"] {
+    padding: .65rem .95rem; margin-bottom: .25rem; border-radius: 7px;
+    color: #a5a6ad; font-weight: 650; white-space: nowrap;
+}
+[data-testid="stTabs"] [role="tab"]:hover { color: #f2f1ed; background: #181a1f; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] { color: #d8ff54; background: #212519; }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"] { background: #d8ff54; }
+.etf-page-heading { padding: 1.05rem 0 .15rem; }
+.etf-page-heading h1 { font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.16; padding: 0; }
+.etf-page-heading p { color: #a5a6ad; font-size: .9rem; margin: .55rem 0 0; }
+h1, h2, h3 { letter-spacing: -.025em; }
+[data-testid="stCaptionContainer"], [data-testid="stMetricLabel"] { color: #a5a6ad; }
+[data-testid="stVerticalBlockBorderWrapper"] { background: #121317; border-color: #282a30; }
+[data-testid="stMetric"] {
+    padding: .8rem 1rem; min-height: 82px;
+    background: #141519; border: 1px solid #282a30; border-radius: 10px;
+}
+[data-testid="stMetricValue"] { font-family: "DM Mono", "Microsoft YaHei", monospace; font-variant-numeric: tabular-nums; }
+[data-testid="stExpander"] details { background: #121317; border-color: #282a30; }
+[data-testid="stDataFrame"], [data-testid="stPlotlyChart"] { border-radius: 9px; overflow: hidden; }
+/* Multiselect chips use the accent fill in both ETF pool controls. Keep their text readable. */
+[data-baseweb="tag"] { background: #d8ff54 !important; color: #0b0c0f !important; }
+[data-baseweb="tag"] * { color: #0b0c0f !important; fill: #0b0c0f !important; }
+button[data-testid$="Button-primary"] { color: #171b0d; font-weight: 800; }
+button[data-testid$="Button-primary"]:hover:not(:disabled),
+button[data-testid$="Button-primary"]:focus-visible { color: #171b0d; background-color: #e3ff86; }
+button[data-testid$="Button-primary"]:disabled { color: #a5a6ad; }
+
+.etf-rise { color: #ff848d; }
+.etf-fall { color: #55c9aa; }
+.etf-movers { display: grid; gap: .72rem; }
+.etf-mover-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.etf-mover-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .87rem; }
+.etf-mono { font-family: "DM Mono", "Microsoft YaHei", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.etf-mover-code { color: #a5a6ad; font-size: .76rem; margin-left: .45rem; }
+.etf-mover-track { background: #25262c; border-radius: 99px; height: 4px; margin-top: .32rem; overflow: hidden; }
+.etf-mover-track span { display: block; height: 100%; border-radius: inherit; background: currentColor; }
+
+@media (max-width: 700px) {
+    .etf-workspace { display: none; }
+    .etf-page-heading { padding-top: .6rem; }
+    [data-testid="stTabs"] [role="tab"] { padding-inline: .72rem; }
+}

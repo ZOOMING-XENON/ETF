@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Manrope, "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    .layout-bar {
+      box-sizing: border-box;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      height: 32px;
+      padding: 3px;
+      gap: 3px;
+      border: 1px solid #282a30;
+      border-radius: 9px;
+      background: #121317;
+      user-select: none;
+    }
+    .layout-part {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border-radius: 5px;
+      background: #202329;
+      color: #a5a6ad;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      transition: background .12s ease;
+    }
+    .layout-part:first-child { color: #d8ff54; background: #252b1e; }
+    .layout-part:last-child { color: #82aeff; background: #202631; }
+    .layout-part span { overflow: hidden; text-overflow: ellipsis; padding: 0 8px; }
+    .layout-handle {
+      z-index: 2;
+      flex: 0 0 7px;
+      margin: 0 -2px;
+      cursor: col-resize;
+      border-radius: 4px;
+      background: #4b4f58;
+      transition: background .12s ease;
+    }
+    .layout-handle:hover, .layout-handle.dragging { background: #d8ff54; }
+    .layout-bar.dragging { cursor: col-resize; }
+  </style>
+</head>
+<body>
+  <div class="layout-bar" title="拖动分隔条调整三栏宽度">
+    <div class="layout-part"><span>策略代码</span></div>
+    <div class="layout-handle" data-handle="0" aria-label="调整策略代码宽度"></div>
+    <div class="layout-part"><span>当前配置</span></div>
+    <div class="layout-handle" data-handle="1" aria-label="调整当前配置宽度"></div>
+    <div class="layout-part"><span>更多行情</span></div>
+  </div>
+  <script>
+    const bar = document.querySelector('.layout-bar');
+    const parts = [...document.querySelectorAll('.layout-part')];
+    const handles = [...document.querySelectorAll('.layout-handle')];
+    let proportions = [20, 54, 26];
+    let drag = null;
+
+    function send(message) {
+      window.parent.postMessage({
+        isStreamlitMessage: true,
+        type: message.type,
+        ...message.payload,
+      }, '*');
+    }
+
+    function render() {
+      parts.forEach((part, index) => { part.style.flex = `1 1 ${proportions[index]}%`; });
+    }
+
+    function setProportions(next) {
+      const total = next.reduce((sum, value) => sum + value, 0) || 100;
+      proportions = next.map(value => value / total * 100);
+      render();
+    }
+
+    function beginDrag(event) {
+      event.preventDefault();
+      const handle = event.currentTarget;
+      drag = { index: Number(handle.dataset.handle), startX: event.clientX, start: [...proportions] };
+      handle.classList.add('dragging');
+      bar.classList.add('dragging');
+      window.addEventListener('pointermove', moveDrag);
+      window.addEventListener('pointerup', endDrag, { once: true });
+    }
+
+    function moveDrag(event) {
+      if (!drag) return;
+      const delta = (event.clientX - drag.startX) / bar.getBoundingClientRect().width * 100;
+      const index = drag.index;
+      const minimum = 14;
+      const left = Math.max(minimum, Math.min(drag.start[index] + delta, drag.start[index] + drag.start[index + 1] - minimum));
+      const right = drag.start[index] + drag.start[index + 1] - left;
+      const next = [...drag.start];
+      next[index] = left;
+      next[index + 1] = right;
+      setProportions(next);
+    }
+
+    function endDrag() {
+      if (!drag) return;
+      handles.forEach(handle => handle.classList.remove('dragging'));
+      bar.classList.remove('dragging');
+      window.removeEventListener('pointermove', moveDrag);
+      send({
+        type: 'streamlit:setComponentValue',
+        payload: { value: proportions, dataType: 'json' },
+      });
+      drag = null;
+    }
+
+    handles.forEach(handle => handle.addEventListener('pointerdown', beginDrag));
+    window.addEventListener('message', event => {
+      if (!event.data || event.data.type !== 'streamlit:render') return;
+      const incoming = event.data.args && event.data.args.value;
+      if (Array.isArray(incoming) && incoming.length === 3) setProportions(incoming);
+    });
+    render();
+    send({ type: 'streamlit:componentReady', payload: { apiVersion: 1 } });
+    send({ type: 'streamlit:setFrameHeight', payload: { height: 32 } });
+  </script>
+</body>
+</html>

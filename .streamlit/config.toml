@@ -1,0 +1,42 @@
+[theme]
+base = "dark"
+primaryColor = "#D8FF54"
+backgroundColor = "#0B0C0F"
+secondaryBackgroundColor = "#181A1F"
+textColor = "#F2F1ED"
+linkColor = "#82AEFF"
+borderColor = "#303239"
+dataframeBorderColor = "#282A30"
+dataframeHeaderBackgroundColor = "#1B1D22"
+dataframeHeaderTextColor = "#C8C9C7"
+showWidgetBorder = true
+baseRadius = "0.625rem"
+buttonRadius = "full"
+baseFontSize = 15
+metricValueFontSize = "1.625rem"
+font = "Manrope, Microsoft YaHei, PingFang SC, sans-serif"
+codeFont = "DM Mono, monospace"
+
+[[theme.fontFaces]]
+family = "Manrope"
+url = "app/static/Manrope.woff2"
+weight = "400 800"
+
+[[theme.fontFaces]]
+family = "DM Mono"
+url = "app/static/DMMono.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Playfair Display"
+url = "app/static/PlayfairDisplay.woff2"
+style = "italic"
+weight = 600
+
+[browser]
+gatherUsageStats = false
+
+[server]
+enableStaticServing = true
+address = "127.0.0.1"
+headless = false
